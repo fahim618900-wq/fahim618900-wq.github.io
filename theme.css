@@ -1,0 +1,41 @@
+/* দারুল হিকমাহ — লোগোর নীল ও সোনালি রঙে নতুন থিম */
+html:root{--primary:#0c3b66;--primary-dark:#082a4b;--primary-deep:#051c35;--primary-light:#146091;--primary-soft:#e7f0f8;
+--accent:#b98d2c;--accent-dark:#8c6818;--accent-light:#e4c163;--accent-soft:#fbf4df;--success:#146091;
+--bg:#f4f7fa;--border:#d8e1ea;--text-main:#0d2036;--text-body:#3d4d61;
+--brand:#0c3b66;--brand-2:#146091;
+--radius-sm:8px;--radius-md:12px;--radius-lg:16px;
+--shadow-sm:0 1px 3px rgba(8,42,75,.08);--shadow-md:0 8px 24px rgba(8,42,75,.10);--shadow-lg:0 16px 40px rgba(8,42,75,.16)}
+html{scroll-behavior:smooth}
+body{line-height:1.75}
+:focus-visible{outline:3px solid #e4c163;outline-offset:2px}
+.hero-header{background:radial-gradient(circle at 50% -20%,#1a6a9c,#0c3b66 45%,#051c35)!important;border-bottom:5px double #e4c163;padding:34px 0 30px!important}
+.hero-header::before,.hero-header::after{display:none!important}
+.hero-inner{display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important;gap:14px!important}
+.hero-logo-wrap{width:auto!important;height:auto!important;padding:8px 8px 12px!important;background:#fffdf3!important;border:2px solid #e4c163!important;border-radius:90px 90px 16px 16px!important;box-shadow:0 0 0 6px rgba(228,193,99,.18)!important;animation:none!important}
+.hero-logo-wrap::before,.hero-logo-wrap::after{display:none!important}
+.hero-logo{width:124px!important;height:124px!important;border:0!important;border-radius:50%!important;object-fit:contain}
+.hero-title{color:#fff!important;font-size:clamp(1.7rem,5vw,2.8rem)!important;background:none!important;-webkit-text-fill-color:#fff}
+.hero-location,.hero-tagline{color:#dbe9f5!important;justify-content:center;background:none!important;border:0!important;margin-inline:auto!important}
+.hero-divider{margin:10px auto!important}
+.notice-bar{background:#fbf4df!important;border-bottom:1px solid #e4c163!important}
+.notice-tag{background:#b98d2c!important;color:#fff!important}
+.notice-link{color:#0c3b66!important}
+.modern-nav{background:rgba(255,255,255,.97)!important;border-bottom:1px solid var(--border);box-shadow:var(--shadow-md)!important}
+.nav-link-modern{color:#0d2036!important;border-radius:8px!important}
+.nav-link-modern:hover,.nav-link-modern.active{background:#0c3b66!important;color:#fff!important}
+.nav-link-modern:hover i,.nav-link-modern.active i{color:#e4c163!important}
+.nav-brand-mobile,.nav-toggle-btn{color:#0c3b66!important}
+.section-title,.page-title{color:#0c3b66!important}
+.card-modern,.side-card,.semester-card,.contact-box-modern,.info-box{border:1px solid var(--border)!important;border-top:4px solid #b98d2c!important;box-shadow:var(--shadow-sm)!important}
+.card-modern:hover,.semester-card:hover{box-shadow:var(--shadow-lg)!important}
+[class*="btn-"][class*="-modern"]{border-radius:8px!important}
+.btn-primary-modern{background:#0c3b66!important;color:#fff!important}
+.btn-gold-modern{background:#e4c163!important;color:#051c35!important}
+.table-modern th{background:#0c3b66!important;color:#fff!important}
+.footer{background:#051c35!important;border-top:5px double #e4c163}
+.result-banner{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;max-width:1140px;margin:22px auto;padding:20px 24px;background:#fff;border:1px solid #e4c163;border-left:8px solid #0c3b66;border-radius:12px;box-shadow:0 8px 24px rgba(8,42,75,.10)}
+.result-banner h2{margin:0;font-size:1.4rem;color:#0c3b66}
+.result-banner p{margin:0;color:#3d4d61}
+.result-banner a{background:#0c3b66;color:#fff;padding:11px 22px;border-radius:8px;text-decoration:none;font-weight:700}
+@media(max-width:1180px){.result-banner{margin-inline:12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
