@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#12609a"/><stop offset=".58" stop-color="#062b58"/><stop offset="1" stop-color="#03172f"/></linearGradient><linearGradient id="gold"><stop stop-color="#f8e6a5"/><stop offset=".5" stop-color="#c18b27"/><stop offset="1" stop-color="#fff0bd"/></linearGradient></defs>
+<rect width="512" height="512" rx="30" fill="url(#bg)"/><path d="M0 75 Q256 -15 512 75 M0 437 Q256 510 512 437" fill="none" stroke="url(#gold)" stroke-width="7"/>
+<g fill="#e8c66f" opacity=".95"><path d="M40 270v-52h18v52zm-8-52 17-25 17 25zM454 270v-52h18v52zm-8-52 17-25 17 25z"/><path d="M95 310v-65h24v65zm-12-65 24-35 24 35zM393 310v-65h24v65zm-12-65 24-35 24 35z"/></g>
+<g fill="none" stroke="url(#gold)" stroke-width="5"><path d="M160 175 Q256 55 352 175"/><path d="M190 178v-38q66-75 132 0v38"/></g>
+<g fill="#f5e6bd"><path d="M222 154q34-48 68 0v26h-68z"/><path d="M240 180v-32q16-22 32 0v32z"/></g>
+<rect x="48" y="190" width="416" height="86" rx="18" fill="#08234a" stroke="url(#gold)" stroke-width="5"/>
+<text x="256" y="224" fill="#f8e6b0" font-size="23" text-anchor="middle" font-family="sans-serif">দারুল হিকমাহ মডেল মাদ্রাসা</text>
+<text x="256" y="256" fill="#fff" font-size="18" text-anchor="middle" font-family="sans-serif">ফুলপুর, ময়মনসিংহ</text>
+<rect x="36" y="300" width="440" height="140" rx="20" fill="#fff5d9" stroke="url(#gold)" stroke-width="7"/>
+<text x="256" y="348" fill="#123d86" font-size="35" font-weight="bold" text-anchor="middle" font-family="sans-serif">বার্ষিক পরীক্ষার</text>
+<text x="256" y="394" fill="#123d86" font-size="43" font-weight="bold" text-anchor="middle" font-family="sans-serif">ফলাফল ২০২৬</text>
+<rect x="108" y="454" width="296" height="38" rx="19" fill="#07502d" stroke="url(#gold)" stroke-width="3"/>
+<text x="256" y="480" fill="#fff" font-size="19" font-weight="bold" text-anchor="middle" font-family="sans-serif">ANNUAL EXAM RESULT</text>
+</svg>
