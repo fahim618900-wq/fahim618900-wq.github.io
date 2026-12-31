@@ -48,6 +48,36 @@ const ord=n=>{n=+n;const m={1:'ম',2:'য়',3:'য়',4:'র্থ',5:'ম',
 const G='#0c2f55',G2='#17508a',GOLD='#a9853a',LINE='#c9d1dc',SOFT='#f3f6fa',INK='#141b24',MUTE='#566172';
 const LOGO=new Image();
 const classes=DATA.map(c=>({...c,students:c.rows.map(r=>{const n=c.subs.length;return{roll:r[0]&&0,name:r[0],marks:r.slice(1,1+n),total:r[n+1],gpa:r[n+2],grade:r[n+3],rank:r[n+4]}}).map((s,i)=>({...s,roll:i+1}))}));
+// ফলাফল জেনারেটরের গ্রেড, GPA ও ঘন মেধাক্রমের নিয়ম
+function gradePoint(got,full){
+  const p=full>0?got*100/full:0;
+  return p>=80?['A+',5]:p>=70?['A',4]:p>=60?['A-',3.5]:p>=50?['B',3]:p>=40?['C',2]:p>=33?['D',1]:['F',0];
+}
+function gradeFromGpa(g){return g>=5?'A+':g>=4?'A':g>=3.5?'A-':g>=3?'B':g>=2?'C':g>=1?'D':'F'}
+classes.forEach(c=>{
+  const full=c.subs.reduce((a,s)=>a+Number(s[1]),0);
+  c.full=full;
+  c.students.forEach(s=>{
+    const vals=s.marks.map(v=>v==='-'||v==null||v===''?null:Number(v));
+    const absent=vals.every(v=>v===null||v===0);
+    const grades=vals.map((v,i)=>gradePoint(v||0,Number(c.subs[i][1])));
+    const fail=grades.some(g=>g[0]==='F');
+    const total=vals.reduce((a,v)=>a+(v||0),0);
+    const gpa=absent||fail?0:grades.reduce((a,g)=>a+g[1],0)/grades.length;
+    s.total=absent?'-':String(total);
+    s.gpa=absent?'-':gpa.toFixed(2);
+    s.grade=absent?'অনু.':fail?'F':gradeFromGpa(gpa);
+    s.rank=null;s._absent=absent;s._gpa=gpa;s._total=total;
+  });
+  let rank=0,prev='';
+  c.students.filter(s=>!s._absent&&s.grade!=='F').sort((a,b)=>b._gpa-a._gpa||b._total-a._total).forEach(s=>{
+    const sig=s._gpa.toFixed(6)+'|'+s._total.toFixed(2);
+    if(sig!==prev){rank++;prev=sig} s.rank=String(rank);
+  });
+  const present=c.students.filter(s=>!s._absent).length;
+  const passedCount=c.students.filter(s=>s.rank).length;
+  c.summary=[c.students.length,present,c.students.length-present,passedCount,present-passedCount,present?(passedCount*100/present).toFixed(2):'0.00'];
+});
 const passed=s=>!!s.rank;
 const F=(w,px)=>`${w} ${Math.round(px*1.07)}px KP, sans-serif`, H=px=>F(700,px);
 function cv(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c}
