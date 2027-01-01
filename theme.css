@@ -1,22 +1,107 @@
 /* ============================================================
-   দারুল হিকমাহ — থিম টোকেন ও ভিত্তি স্তর
-   (পুরনো পেজগুলোর ইনলাইন স্টাইলের জন্য রঙ/ছায়া টোকেন;
-    নতুন 3D ডিজাইন স্তর = dh3d.css)
+   দারুল হিকমাহ মডেল মাদ্রাসা — সম্পূর্ণ 3D স্পেশিয়াল থিম টোকেন
+   (Obsidian Void × Luminous Emerald × Burnished Royal Gold)
    ============================================================ */
-html:root{
-  --primary:#0c3b66;--primary-dark:#082a4b;--primary-deep:#051c35;--primary-light:#146091;--primary-soft:#e7f0f8;
-  --accent:#b98d2c;--accent-dark:#8c6818;--accent-light:#e4c163;--accent-soft:#fbf4df;--success:#146091;
-  --bg:#f4f7fa;--border:#d8e1ea;--text-main:#0d2036;--text-body:#3d4d61;
-  --brand:#0c3b66;--brand-2:#146091;
-  --radius-sm:8px;--radius-md:12px;--radius-lg:16px;
-  --shadow-sm:0 1px 3px rgba(8,42,75,.08);
-  --shadow-md:0 8px 24px rgba(8,42,75,.10);
-  --shadow-lg:0 16px 40px rgba(8,42,75,.16)
+html:root {
+  /* নতুন 3D ব্র্যান্ড কালার প্যালেট */
+  --primary: #10b981;
+  --primary-dark: #064e3b;
+  --primary-deep: #021218;
+  --primary-light: #34d399;
+  --primary-soft: rgba(16, 185, 129, 0.14);
+
+  --accent: #f5c85b;
+  --accent-dark: #9e6b0b;
+  --accent-light: #fde68a;
+  --accent-soft: rgba(245, 200, 91, 0.14);
+  --success: #34d399;
+
+  /* 3D সারফেস ও ডেপথ ভেরিয়েবল */
+  --bg: #030a0f;
+  --bg-deep: #02070a;
+  --surface-3d: rgba(7, 24, 34, 0.88);
+  --surface-3d-hi: rgba(12, 38, 52, 0.92);
+  --surface-3d-solid: #071b26;
+  --surface-3d-edge: #030e15;
+  --border: rgba(52, 211, 153, 0.24);
+  --border-gold: rgba(245, 200, 91, 0.42);
+
+  /* হাই-কনট্রাস্ট টাইপোগ্রাফি */
+  --text-main: #f4faf7;
+  --text-body: #c9ddd7;
+  --text-muted: #8eb0a6;
+
+  --brand: #0a2d3a;
+  --brand-2: #10b981;
+
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+
+  /* মাল্টি-লেয়ার 3D এক্সট্রুশন শ্যাডো */
+  --shadow-sm: 0 4px 0 #020b10, 0 10px 22px rgba(0, 0, 0, 0.55);
+  --shadow-md: 0 7px 0 #031119, 0 14px 0 #01080c, 0 26px 46px -8px rgba(0, 0, 0, 0.78);
+  --shadow-lg: 0 10px 0 #03121a, 0 19px 0 #01070b, 0 40px 72px -12px rgba(0, 0, 0, 0.9);
+
+  /* লাইভ ক্যামেরা প্যারালাক্স */
+  --cam-rx: 0deg;
+  --cam-ry: 0deg;
+  --cam-px: 50%;
+  --cam-py: 50%;
+  --depth-scale: 1;
 }
-html{scroll-behavior:smooth}
-body{line-height:1.75}
-:focus-visible{outline:3px solid #e4c163;outline-offset:2px}
-img{max-width:100%}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #02070b;
+  color-scheme: dark;
+}
+
+body {
+  line-height: 1.75;
+  color: var(--text-body);
+  background-color: #02070b;
+  overflow-x: hidden;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-light);
+  outline-offset: 3px;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* 3D কাস্টম স্ক্রলবার */
+::-webkit-scrollbar {
+  width: 11px;
+  height: 11px;
+}
+::-webkit-scrollbar-track {
+  background: #02080d;
+  box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.9);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #10b981 0%, #065f46 50%, #9e6b0b 100%);
+  border-radius: 999px;
+  border: 2px solid #02080d;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #34d399 0%, #10b981 55%, #f5c85b 100%);
+}
+
+::selection {
+  background: rgba(16, 185, 129, 0.35);
+  color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
 }
